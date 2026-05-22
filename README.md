@@ -59,7 +59,7 @@ Achieved approximately **78% accuracy** using Random Forest Classifier.
 ```bash
 pip3 install -r requirements.txt
 python3 app.py
-
+```
 
 ### Akshara Kumawat
 
