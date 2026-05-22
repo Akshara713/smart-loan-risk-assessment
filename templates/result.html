@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Assessment Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="result-container">
+
+        <h1>Loan Assessment Result</h1>
+
+        <!-- Result Card -->
+
+        <div class="result-card">
+
+            <h2>{{ prediction }}</h2>
+
+            <!-- Probability Box -->
+
+            <div class="score-box">
+
+                <h3>Approval Probability</h3>
+
+                <p>{{ probability }}%</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ probability }}%;"></div>
+                </div>
+
+            </div>
+
+            <!-- Risk Box -->
+
+            <div class="risk-box">
+
+                <h3>Risk Level</h3>
+
+                <p>{{ risk }}</p>
+
+            </div>
+
+            <!-- Conditional Messages -->
+
+            {% if prediction == "Loan Approved ✅" %}
+
+                <p class="success-message">
+                    Customer appears financially stable with lower repayment risk.
+                </p>
+
+            {% else %}
+
+                <p class="reject-message">
+                    Higher repayment risk detected. Manual financial review recommended.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- AI Recommendation Section -->
+
+        <div class="ai-recommendation">
+
+            <h3>AI Financial Recommendation</h3>
+
+            <p>
+                {{ recommendation }}
+            </p>
+
+        </div>
+
+        <!-- AI Insights -->
+
+        <div class="feature-box">
+
+            <h3>AI Decision Insights</h3>
+
+            <ul>
+                <li>✔ Strong credit history increased approval chances</li>
+                <li>✔ Stable income positively impacted risk score</li>
+                <li>⚠ Higher loan amount slightly increased risk</li>
+                <li>✔ Property area showed strong repayment potential</li>
+            </ul>
+
+        </div>
+
+        <!-- History Section -->
+
+        <div class="history-section">
+
+            <h3>Recent Loan Applications</h3>
+
+            <table>
+
+                <tr>
+                    <th>Applicant</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                </tr>
+
+                <tr>
+                    <td>Rahul Sharma</td>
+                    <td>Approved ✅</td>
+                    <td>Low</td>
+                </tr>
+
+                <tr>
+                    <td>Anjali Verma</td>
+                    <td>Rejected ❌</td>
+                    <td>High</td>
+                </tr>
+
+                <tr>
+                    <td>Vikas Singh</td>
+                    <td>Approved ✅</td>
+                    <td>Medium</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Back Button -->
+
+        <a href="/" class="back-btn">
+            Analyze Another Application
+        </a>
+
+    </div>
+
+</body>
+
+</html>

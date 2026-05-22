@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartLoan AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏦 SmartLoan AI
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">Analytics</a>
+            <a href="#">About</a>
+        </div>
+
+    </nav>
+
+    <!-- Analytics Cards -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h2>614</h2>
+            <p>Total Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>78%</h2>
+            <p>Approval Rate</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Low</h2>
+            <p>Average Risk</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>78.05%</h2>
+            <p>Model Accuracy</p>
+        </div>
+
+    </div>
+
+    <!-- Main Form Container -->
+
+    <div class="container">
+
+        <h1>AI Loan Risk Assessment</h1>
+
+        <p class="hero-text">
+            Intelligent banking risk analysis powered by Machine Learning
+        </p>
+
+        <form action="/predict" method="POST" autocomplete="off">
+
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+
+            <select name="married" required>
+                <option value="">Marital Status</option>
+                <option value="1">Married</option>
+                <option value="0">Unmarried</option>
+            </select>
+
+            <input type="number" name="dependents" placeholder="Dependents" required>
+
+            <select name="education" required>
+                <option value="">Education Level</option>
+                <option value="1">Graduate</option>
+                <option value="0">Not Graduate</option>
+            </select>
+
+            <select name="self_employed" required>
+                <option value="">Employment Type</option>
+                <option value="1">Self Employed</option>
+                <option value="0">Salaried</option>
+            </select>
+
+            <input type="number" name="applicant_income" placeholder="Applicant Income" required>
+
+            <input type="number" name="coapplicant_income" placeholder="Coapplicant Income" required>
+
+            <input type="number" name="loan_amount" placeholder="Loan Amount" required>
+
+            <input type="number" name="loan_term" placeholder="Loan Term (Months)" required>
+
+            <select name="credit_history" required>
+                <option value="">Credit History</option>
+                <option value="1">Good</option>
+                <option value="0">Bad</option>
+            </select>
+
+            <select name="property_area" required>
+                <option value="">Property Area</option>
+                <option value="0">Rural</option>
+                <option value="1">Semiurban</option>
+                <option value="2">Urban</option>
+            </select>
+
+            <button type="submit">
+                Generate AI Risk Analysis
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Analytics Chart -->
+
+    <div class="chart-section">
+
+        <div class="chart-card">
+
+            <h2>Loan Approval Analytics</h2>
+
+            <canvas id="loanChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Chart JS -->
+
+    <script>
+
+        const ctx = document.getElementById('loanChart');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Approved', 'Rejected'],
+                datasets: [{
+                    data: [78, 22],
+                    backgroundColor: [
+                        '#38bdf8',
+                        '#f87171'
+                    ]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
