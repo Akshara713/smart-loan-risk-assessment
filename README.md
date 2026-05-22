@@ -1,10 +1,10 @@
-# 🏦 SmartLoan AI — Loan Risk Assessment System
+# SmartLoan AI — Loan Risk Assessment System
 
 An AI-powered fintech web application that predicts loan approval probability using Machine Learning and provides intelligent financial risk analysis.
 
 ---
 
-## 🚀 Features
+## Features
 
 - Loan approval prediction using ML
 - Risk classification system
@@ -17,7 +17,7 @@ An AI-powered fintech web application that predicts loan approval probability us
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
 - HTML
@@ -36,7 +36,7 @@ An AI-powered fintech web application that predicts loan approval probability us
 
 ---
 
-## 📊 Machine Learning Workflow
+## Machine Learning Workflow
 
 1. Data Cleaning
 2. Missing Value Handling
@@ -47,19 +47,14 @@ An AI-powered fintech web application that predicts loan approval probability us
 
 ---
 
-## 🎯 Model Accuracy
+## Model Accuracy
 
 Achieved approximately **78% accuracy** using Random Forest Classifier.
 
 ---
 
-## 📸 Screenshots
 
-
-
----
-
-## ▶️ Run Locally
+## Run Locally
 
 ```bash
 pip3 install -r requirements.txt
